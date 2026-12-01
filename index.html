@@ -9,14 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* โทนสีปรับให้อ่อนละมุนลง 2-3 ระดับจาก Blush (#FBC7DD), Bubblegum (#F796BF), Mint (#DFF3F2), Cream (#F3EFE4), Sage (#BAE2D9) */
         :root {
-            --candy-pink:    #FDE5EF; /* Softened Blush */
-            --vanilla:      #FAF8F3; /* Softened Cream */
-            --chocolate:    #7B6E68; /* Softened Warm Taupe-Brown for readable contrast */
-            --pastel-blue:  #EDF8F7; /* Softened Mint */
-            --soft-pink:    #FBC8DD; /* Softened Bubblegum */
-            --butter-yellow:#DCF0EC; /* Softened Sage */
+            --candy-pink:    #FDE5EF;
+            --vanilla:      #FAF8F3;
+            --chocolate:    #7B6E68;
+            --pastel-blue:  #EDF8F7;
+            --soft-pink:    #FBC8DD;
+            --butter-yellow:#DCF0EC;
         }
 
         body {
@@ -33,14 +32,6 @@
             color: var(--chocolate);
         }
         
-        .font-mitr {
-            font-family: 'Prompt', sans-serif;
-        }
-
-        .font-mali {
-            font-family: 'Prompt', sans-serif;
-        }
-        
         @keyframes float-up-down {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-15px) rotate(10deg); }
@@ -55,14 +46,6 @@
         }
         @keyframes spin-slow { 100% { transform: rotate(360deg); } }
         
-        @keyframes dash-animation {
-            from { stroke-dashoffset: 24; }
-            to { stroke-dashoffset: 0; }
-        }
-        .animate-dash {
-            stroke-dasharray: 12 12;
-            animation: dash-animation 1s linear infinite;
-        }
         .anim-float-1 { animation: float-up-down 4s ease-in-out infinite; }
         .anim-float-2 { animation: float-up-down 5s ease-in-out infinite 1.5s; }
         .anim-float-3 { animation: float-left-right 6s ease-in-out infinite; }
@@ -79,7 +62,6 @@
                         inset 0 4px 12px rgba(255, 255, 255, 1);
         }
 
-        /* สไตล์ Pop-up ขาวๆ ขุ่นๆ (Frosted Glass) */
         .frosted-overlay {
             background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(18px);
@@ -128,7 +110,7 @@
 </head>
 <body class="flex flex-col items-center py-6 px-4 relative overflow-x-hidden">
 
-    <!-- Pop-up ยินดีต้อนรับแบบขาวๆ ขุ่นๆ -->
+    <!-- Pop-up ยินดีต้อนรับ -->
     <div id="welcome-popup" class="fixed inset-0 z-[100] frosted-overlay flex items-center justify-center p-5 transition-all duration-500">
         <div id="welcome-modal-box" class="frosted-modal max-w-[340px] w-full rounded-[36px] p-7 text-center relative overflow-hidden transform transition-all duration-500 scale-100">
             <svg class="absolute top-4 left-5 w-5 h-5 text-softPink/70 anim-float-1 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -150,7 +132,7 @@
                 กดปุ่ม <span class="font-semibold text-chocolate">Next</span> ด้านล่างเพื่อเข้าสู่หน้าชำระเงิน<br>พร้อมเปิดเพลงคลอเบาๆ นะค้าบ
             </p>
 
-            <button onclick="enterSite()" class="mt-6 w-full py-3 px-6 rounded-full bg-gradient-to-r from-candyPink via-white to-butterYellow text-chocolate font-bold text-sm shadow-md border border-white hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" onclick="enterSite()" class="mt-6 w-full py-3 px-6 rounded-full bg-gradient-to-r from-candyPink via-white to-butterYellow text-chocolate font-bold text-sm shadow-md border border-white hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <span>Next</span>
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -172,7 +154,7 @@
     </div>
 
     <!-- ปุ่มเปิด-ปิดเพลงลอยมุมซ้ายล่าง -->
-    <button id="music-toggle" onclick="toggleMusic(event)" class="fixed bottom-6 left-6 z-50 bg-white/90 backdrop-blur-md p-3.5 rounded-full shadow-lg border border-softPink text-chocolate hover:scale-110 active:scale-95 transition-all flex items-center justify-center cursor-pointer">
+    <button id="music-toggle" type="button" onclick="toggleMusic(event)" aria-label="เปิดหรือปิดเพลง" class="fixed bottom-6 left-6 z-50 bg-white/90 backdrop-blur-md p-3.5 rounded-full shadow-lg border border-softPink text-chocolate hover:scale-110 active:scale-95 transition-all flex items-center justify-center cursor-pointer">
         <svg id="music-icon-on" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden anim-pulse text-chocolate" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
         </svg>
@@ -182,13 +164,10 @@
         </svg>
     </button>
 
-    <!-- เพลย์ลิสต์ bg1.mp3 -> bg2.mp3 -> bg3.mp3 -->
-    <audio id="bg-music" preload="auto">
-        <source src="bg1.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="bg-music" preload="auto"></audio>
 
     <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-chocolate text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-50 flex items-center gap-2 font-medium text-sm border border-candyPink/40">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-butterYellow">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-butterYellow shrink-0">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <span id="toast-text">คัดลอกแล้ว</span>
@@ -211,51 +190,25 @@
                 <svg class="w-3.5 h-3.5 text-[#7DC7B7]" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
                 </svg>
-                <span class="font-bold text-xs text-chocolate">name120453</span>
+                <span class="copy-label font-bold text-xs text-chocolate" data-original="name120453">name120453</span>
                 <span class="fb-icon-status text-chocolate/70">
                     <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                 </span>
             </div>
         </div>
 
-        <div class="glass-card rounded-[40px] p-3 relative z-10">
+        <div class="glass-card rounded-[40px] p-4 relative z-10">
             
             <svg class="absolute -top-4 -left-2 w-9 h-9 text-softPink anim-float-1 z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             <svg class="absolute top-[25%] -right-3 w-7 h-7 text-butterYellow anim-float-2 z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
             <svg class="absolute bottom-[40%] -left-3 w-5 h-5 text-softPink anim-spin z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            
-            <div class="relative p-2 rounded-[36px] z-10">
-                <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FBC8DD" />
-                            <stop offset="50%" stop-color="#DCF0EC" />
-                            <stop offset="100%" stop-color="#EDF8F7" />
-                        </linearGradient>
-                    </defs>
-                    <rect x="2" y="2" width="calc(100% - 4px)" height="calc(100% - 4px)" rx="34" fill="none" stroke="url(#borderGradient)" stroke-width="3" stroke-linecap="round" class="animate-dash" />
-                </svg>
-                <div class="rounded-[28px] overflow-hidden relative shadow-sm border-[4px] border-white bg-white">
-                    <!-- เปลี่ยนภาพ QR Code เป็น https://i.postimg.cc/mkk7Pd11/799858.jpg และกำกับว่าเป็น QR วอเลท -->
-                    <img id="qr-image" src="https://i.postimg.cc/mkk7Pd11/799858.jpg" crossorigin="anonymous" alt="QR วอเลท Rrinna Lun" class="w-full h-auto object-cover">
-                </div>
-            </div>
 
-            <div class="px-2 mt-2">
-                <button onclick="downloadQR()" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-candyPink to-butterYellow text-chocolate font-bold py-3 px-6 rounded-full shadow-md hover:opacity-90 transition-all active:scale-95 border border-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 text-chocolate">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                    </svg>
-                    บันทึกแล้วสแกนได้เลยงับ (QR วอเลท)
-                </button>
-            </div>
-
-            <div class="p-4 pt-5 space-y-5">
+            <div class="p-2 pt-3 space-y-5">
                 
                 <div class="text-center space-y-3">
                     <p class="text-[15px] font-semibold leading-relaxed text-chocolate">
                         <span class="inline-flex items-center justify-center gap-1">
-                            QR วอเลท / เลขบัญชี ด้านล่างเยย
+                            เลขบัญชีด้านล่างเยย
                             <svg class="w-4 h-4 text-softPink anim-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                         </span>
                         <br>ชื่อบัญชี <span class="text-chocolate font-bold bg-candyPink px-2.5 py-0.5 rounded-lg border border-softPink/50 relative inline-block">
@@ -264,8 +217,8 @@
                         </span> เท่านั้น
                     </p>
                     
-                    <div class="inline-flex items-center justify-center gap-1.5 text-[11px] text-chocolate font-semibold bg-[#FAF8F3] px-4 py-2.5 rounded-full border border-softPink/60 shadow-sm whitespace-nowrap">
-                        เซฟรูป QR วอเลทเพื่อสแกน หรือจิ้มคัดลอกเลขบัญชีได้เลยนะคะ
+                    <div class="inline-flex items-center justify-center gap-1.5 text-[11px] text-chocolate font-semibold bg-[#FAF8F3] px-4 py-2.5 rounded-full border border-softPink/60 shadow-sm max-w-full">
+                        <span>จิ้มคัดลอกเลขบัญชีได้เลยนะคะ</span>
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 text-chocolate shrink-0">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
                         </svg>
@@ -288,10 +241,10 @@
                                 <div class="bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/60">
                                     <span class="text-chocolate font-bold text-sm tracking-wider uppercase">gsb</span>
                                 </div>
-                                <button class="scb-btn bg-white text-chocolate text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
+                                <span class="scb-btn bg-white text-chocolate text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                     คัดลอก
-                                </button>
+                                </span>
                             </div>
                             <div class="mt-2">
                                 <div class="text-chocolate text-[11px] font-bold mb-1 drop-shadow-sm">ออมสิน ( ศราวุฒิ ถิ่นหนองจิก )</div>
@@ -307,10 +260,10 @@
                                 <div class="bg-white/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/60">
                                     <span class="text-chocolate font-bold text-sm tracking-wider">truemoney</span>
                                 </div>
-                                <button class="true-btn bg-white text-chocolate text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
+                                <span class="true-btn bg-white text-chocolate text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                     คัดลอก
-                                </button>
+                                </span>
                             </div>
                             <div class="mt-2">
                                 <div class="text-chocolate text-[11px] font-bold mb-1 drop-shadow-sm">วอเลท ( ศราวุฒิ ถิ่นหนองจิก )</div>
@@ -333,7 +286,7 @@
                                 </span><br>
                                 รบกวนลูกค้ากำกับสลิป
                                 <div class="fb-copy-btn mt-1 inline-flex items-center gap-1.5 bg-white border border-softPink px-2.5 py-1 rounded-xl cursor-pointer shadow-sm hover:bg-candyPink/40 transition-all active:scale-95" onclick="copyText('ยินยอมโอนร้านอิ๋ม', this, 'fb', 'คัดลอกข้อความกำกับสลิปแล้ว')">
-                                    <span class="font-bold text-chocolate text-[12.5px]">"ยินยอมโอนร้านอิ๋ม"</span>
+                                    <span class="copy-label font-bold text-chocolate text-[12.5px]" data-original="&quot;ยินยอมโอนร้านอิ๋ม&quot;">"ยินยอมโอนร้านอิ๋ม"</span>
                                     <span class="fb-icon-status text-chocolate">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                     </span>
@@ -374,35 +327,40 @@
     </div>
 
     <script>
-        // --- ส่วนควบคุมเพลงแบบเพลย์ลิสต์วนลูป (bg1.mp3 -> bg2.mp3 -> bg3.mp3) ---
-        const playlist = ['bg1.mp3', 'bg2.mp3', 'bg3.mp3'];
+        const playlist = ['bg1.mp3', 'bg2.mp3', 'bg3.mp3', 'bg4.mp3'];
         let currentTrackIndex = 0;
 
         const music = document.getElementById('bg-music');
         const iconOn = document.getElementById('music-icon-on');
         const iconOff = document.getElementById('music-icon-off');
 
-        // ตั้งค่าเพลงแรก
-        music.src = playlist[currentTrackIndex];
-
-        // เมื่อเพลงปัจจุบันจบ ให้เล่นเพลงถัดไปและวนลูปเมื่อครบ 3 เพลง
-        music.addEventListener('ended', () => {
-            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+        function loadTrack(index) {
+            currentTrackIndex = index % playlist.length;
             music.src = playlist[currentTrackIndex];
-            music.play().then(() => updateMusicUI(true)).catch(err => console.log('Next track error:', err));
+        }
+
+        loadTrack(0);
+
+        music.addEventListener('ended', () => {
+            loadTrack(currentTrackIndex + 1);
+            music.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
         });
 
-        // --- ปิด Pop-up ยินดีต้อนรับ + เปิดเพลงทันที ---
+        music.addEventListener('error', () => {
+            if (!music.paused) {
+                loadTrack(currentTrackIndex + 1);
+                music.play().catch(() => updateMusicUI(false));
+            }
+        });
+
         function enterSite() {
             const popup = document.getElementById('welcome-popup');
             const modalBox = document.getElementById('welcome-modal-box');
 
-            // เล่นเพลงทันทีเมื่อกด Next
             if (music.paused) {
-                music.play().then(() => updateMusicUI(true)).catch(err => console.log('Playback error:', err));
+                music.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
             }
 
-            // เอฟเฟกต์ปิด Pop-up นุ่มๆ
             if (modalBox) {
                 modalBox.classList.remove('scale-100');
                 modalBox.classList.add('scale-95', 'opacity-0');
@@ -418,7 +376,10 @@
         function toggleMusic(event) {
             if (event) event.stopPropagation();
             if (music.paused) {
-                music.play().then(() => updateMusicUI(true)).catch(err => console.log('Playback error:', err));
+                music.play().then(() => updateMusicUI(true)).catch(() => {
+                    updateMusicUI(false);
+                    showToast('ไม่พบไฟล์เพลงในเครื่องงับ');
+                });
             } else {
                 music.pause();
                 updateMusicUI(false);
@@ -435,68 +396,22 @@
             }
         }
 
-        // --- ระบบเรียกหน้าต่างเมนูบันทึกรูปภาพของ iOS / Android ---
-        async function downloadQR() {
-            const imgElement = document.getElementById('qr-image');
-            if (!imgElement || !imgElement.src) {
-                showToast('ยังไม่มีรูป QR Code คับ');
-                return;
-            }
-
-            try {
-                // ดึงรูปภาพแปลงเป็นไฟล์ Blob
-                const response = await fetch(imgElement.src);
-                const blob = await response.blob();
-                const file = new File([blob], 'rrinna-lun-qr-wallet.png', { type: blob.type });
-
-                // สำหรับ iOS (iPhone/iPad) และ Android ที่รองรับ Web Share API
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: 'QR วอเลท Rrinna Lun',
-                        text: 'สแกนชำระเงินผ่าน QR วอเลท'
-                    });
-                    showToast('เลือก "บันทึกรูปภาพ" ได้เลยงับ!');
-                    return;
-                }
-            } catch (err) {
-                console.log('Share canceled or error:', err);
-            }
-
-            // Fallback กรณีเครื่อง/เบราว์เซอร์เก่า
-            fallbackDownload(imgElement.src);
-        }
-
-        function fallbackDownload(src) {
-            const a = document.createElement('a');
-            a.href = src;
-            a.download = 'rrinna-lun-qr-wallet.png';
-            a.target = '_blank';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('เปิดรูปภาพ QR วอเลทเรียบร้อยแล้วงับ');
-        }
-
         function copyText(text, containerElement, type, successMessage) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => {
-                    handleCopySuccess(containerElement, type, successMessage);
-                }).catch(err => {
-                    console.error('ไม่สามารถคัดลอกได้:', err);
-                    fallbackCopy(text, containerElement, type, successMessage);
-                });
+                navigator.clipboard.writeText(text)
+                    .then(() => handleCopySuccess(containerElement, type, successMessage))
+                    .catch(() => fallbackCopy(text, containerElement, type, successMessage));
             } else {
                 fallbackCopy(text, containerElement, type, successMessage);
             }
         }
 
         function fallbackCopy(text, containerElement, type, successMessage) {
-            const textArea = document.createElement("textarea");
+            const textArea = document.createElement('textarea');
             textArea.value = text;
-            textArea.style.position = "fixed";
-            textArea.style.left = "-999999px";
-            textArea.style.top = "-999999px";
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
             document.body.appendChild(textArea);
             textArea.focus();
             textArea.select();
@@ -504,55 +419,72 @@
                 document.execCommand('copy');
                 handleCopySuccess(containerElement, type, successMessage);
             } catch (err) {
-                console.error('Fallback: ไม่สามารถคัดลอกได้:', err);
+                console.error('Fallback copy failed:', err);
             }
             document.body.removeChild(textArea);
         }
 
+        const resetTimers = new WeakMap();
+
         function handleCopySuccess(containerElement, type, successMessage) {
             showToast(successMessage);
-            
+
+            if (resetTimers.has(containerElement)) {
+                clearTimeout(resetTimers.get(containerElement));
+            }
+
             if (type === 'fb') {
                 const iconContainer = containerElement.querySelector('.fb-icon-status');
-                const textContainer = containerElement.querySelector('.font-bold');
-                const originalText = textContainer.innerText;
-                
-                textContainer.innerText = '"คัดลอกสำเร็จ!"';
-                iconContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="#7B6E68" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>`;
+                const labelElement = containerElement.querySelector('.copy-label');
+                const originalText = labelElement ? (labelElement.dataset.original || labelElement.textContent) : '';
+
+                if (labelElement) labelElement.textContent = '"คัดลอกสำเร็จ!"';
+                if (iconContainer) {
+                    iconContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="#7B6E68" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>`;
+                }
                 containerElement.classList.add('bg-pastelBlue/50');
-                
-                setTimeout(() => {
-                    textContainer.innerText = originalText;
-                    iconContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+
+                const timer = setTimeout(() => {
+                    if (labelElement) labelElement.textContent = originalText;
+                    if (iconContainer) {
+                        iconContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+                    }
                     containerElement.classList.remove('bg-pastelBlue/50');
                 }, 2000);
+                resetTimers.set(containerElement, timer);
                 return;
             }
 
             const isScb = (type === 'scb');
             const buttonElement = containerElement.querySelector(isScb ? '.scb-btn' : '.true-btn');
-            const originalHtml = buttonElement.innerHTML;
-            
+            if (!buttonElement) return;
+
+            if (!buttonElement.dataset.originalHtml) {
+                buttonElement.dataset.originalHtml = buttonElement.innerHTML;
+            }
+
             buttonElement.innerHTML = `
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                 สำเร็จ
             `;
-            
             buttonElement.classList.replace('bg-white', 'bg-white/30');
-            
-            setTimeout(() => {
-                buttonElement.innerHTML = originalHtml;
+
+            const timer = setTimeout(() => {
+                buttonElement.innerHTML = buttonElement.dataset.originalHtml;
                 buttonElement.classList.replace('bg-white/30', 'bg-white');
             }, 2000);
+            resetTimers.set(containerElement, timer);
         }
 
+        let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-text').innerText = message;
+            document.getElementById('toast-text').textContent = message;
             toast.classList.remove('opacity-0', 'translate-y-4');
             toast.classList.add('opacity-100', 'translate-y-0');
-            
-            setTimeout(() => {
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-4');
             }, 2500);
